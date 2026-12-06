@@ -117,7 +117,8 @@ ROS (`docker run --rm --name osrr_pbacalib_ros osrr/chenfeiyi__pbacalib:ros`): `
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2023/repos/chenfeiyi__PBACalib
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/chenfeiyi__PBACalib.git
+cd chenfeiyi__PBACalib
 docker build -t osrr/chenfeiyi__pbacalib:demo --progress=plain .
 # data is fetched into the mounted dir on first run (~620 MB); projections go to <datadir>/out/
 docker run --rm --name osrr_pbacalib -v /data/ecervera/replication_scratch/chenfeiyi__PBACalib/dl/data:/data osrr/chenfeiyi__pbacalib:demo          # real + simu (~45 min)
