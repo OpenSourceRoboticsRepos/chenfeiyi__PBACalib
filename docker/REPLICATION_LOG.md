@@ -4,23 +4,23 @@ year: 2023
 repo: chenfeiyi__PBACalib
 url: https://github.com/chenfeiyi/PBACalib
 commit: de13a54
-paper: PBACalib: Targetless Extrinsic Calibration for High-Resolution LiDAR-Camera System Based on Plane-Constrained Bundle Adjustment
+paper: "PBACalib: Targetless Extrinsic Calibration for High-Resolution LiDAR-Camera System Based on Plane-Constrained Bundle Adjustment"
 languages: MATLAB, C++
 ros: ROS 1 Melodic (data-collection tools only)
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/run_calib.m, docker/fetch_data.sh, docker/data_files.txt, docker/octave_shims/*.m (13), docker/Dockerfile.ros, docker/ros_check.sh
 base_image: gnuoctave/octave:9.4.0 (demo); ros:melodic-ros-base-bionic (ROS tools)
-gpu_required: no
+gpu_required: "no"
 data: downloaded authors' Google Drive sample (real/scene2 + simu/noise-0.01, noise-0.02; ~620 MB, gdown per file)
 demo: upstream MATLAB pipeline (COLMAP model read, plane-constrained camera BA, plane-based init, plane-constrained BA of LiDAR-camera extrinsic) run in GNU Octave on real scene2 and Gazebo noise-0.02 with GT
 run_command: docker build -t osrr/chenfeiyi__pbacalib:demo . && docker run --rm --name osrr_pbacalib -v <datadir>:/data osrr/chenfeiyi__pbacalib:demo
 result: success
-result_detail: real scene2: 12/12 cams, 66 pair obs, transfer err median 1.06->0.85 px, t=(-0.0015,0.0655,-0.0245) m (0.47 deg / 1.8 cm from README's scene2 extrinsic); simu noise-0.02: 0.069 deg / 2.0 mm vs GT; ROS ws 5/5 executables built
-fixes: Octave shims for pcread/ransac/createns/knnsearch/rangesearch/rotm2quat/eul2rotm/max(..,'all')/expm(NaN); Octave-compatible f_load_data (MATLAB string arithmetic); optimisers run with is_display=false (string "+" in disp); vectorised f_calcPlaneCovariance and f_findPlaneWithpx (speed only); statistics pinned to 1.7.3 (forge latest needs Octave 11); pip --break-system-packages on Ubuntu 24.04; ROS: Noetic fails (OpenCV4 removed imgcodecs_c.h) -> Melodic
+result_detail: "real scene2: 12/12 cams, 66 pair obs, transfer err median 1.06->0.85 px, t=(-0.0015,0.0655,-0.0245) m (0.47 deg / 1.8 cm from README's scene2 extrinsic); simu noise-0.02: 0.069 deg / 2.0 mm vs GT; ROS ws 5/5 executables built"
+fixes: "Octave shims for pcread/ransac/createns/knnsearch/rangesearch/rotm2quat/eul2rotm/max(..,'all')/expm(NaN); Octave-compatible f_load_data (MATLAB string arithmetic); optimisers run with is_display=false (string \"+\" in disp); vectorised f_calcPlaneCovariance and f_findPlaneWithpx (speed only); statistics pinned to 1.7.3 (forge latest needs Octave 11); pip --break-system-packages on Ubuntu 24.04; ROS: Noetic fails (OpenCV4 removed imgcodecs_c.h) -> Melodic"
 image_size: 4.33 GB (demo), 2.34 GB (ros)
 build_minutes: 5
 work_minutes: 130
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
